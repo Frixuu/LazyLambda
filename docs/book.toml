@@ -1,0 +1,8 @@
+[book]
+title = "LazyLambda documentation"
+language = "en"
+src = "."
+
+[build]
+build-dir = "../docs-out"
+create-missing = true
