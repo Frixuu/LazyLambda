@@ -7,20 +7,20 @@ LazyLambda is a functional iterator library for Haxe 4.2.0 or later.
 LazyLambda is [available on Haxelib](https://lib.haxe.org/p/lazylambda/).
 To install the newest stable version, run:
 
-```sh
+```bash
 haxelib install lazylambda
 ```
 
 To install a specific version, run:
 
-```sh
+```bash
 haxelib install lazylambda 0.1.0
 ```
 
 LazyLambda is also [hosted on GitHub](https://github.com/Frixuu/LazyLambda).
 To install the nightly version, run:
 
-```sh
+```bash
 haxelib git lazylambda https://github.com/Frixuu/LazyLambda
 ```
 
