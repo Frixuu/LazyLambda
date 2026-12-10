@@ -6,3 +6,7 @@ src = "."
 [build]
 build-dir = "../docs-out"
 create-missing = true
+
+[output.html]
+default-theme = "rust"
+preferred-dark-theme = "ayu"
