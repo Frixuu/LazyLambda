@@ -20,6 +20,6 @@ final class Zip {
         left: ST,
         right: SU
     ): IIterator<Pair<T, U>> {
-        return new IteratorZipping(left, right);
+        return new IteratorZipping(left, right, (a, b) -> new Pair(a, b));
     }
 }

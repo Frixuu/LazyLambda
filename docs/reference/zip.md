@@ -20,9 +20,10 @@ Example:
 final left = [0, 1];
 final right = ["foo", "bar", "baz"];
         
-final zipped = left.iterator().zip(right.iterator());
-Assert.isTrue(zipped.hasNext());
-Assert.same(new Pair(0, "foo"), zipped.next());
-Assert.same(new Pair(1, "bar"), zipped.next());
-Assert.isFalse(zipped.hasNext());
+final array = left
+    .iterator()
+    .zip(right.iterator())
+    .toArray();
+
+trace(array); // [new Pair(0, "foo"), new Pair(1, "bar")]
 ```
