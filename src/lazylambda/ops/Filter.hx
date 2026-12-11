@@ -31,8 +31,9 @@ final class Filter {
         @param matcher One of:
                        - a class or an interface (generics-erased),
                        - an enum (generics-erased),
-                       - a primitive type.
+                       - `Bool`.
                        Abstracts, e.g. `haxe.Int64`, are not supported.
+                       Numeric types `Float` and `Int` may not match strictly enough for your use.
         @return A new iterator.
     **/
     public static extern inline overload function filterIs<S: Iterator<T>, T, R>(
@@ -50,8 +51,9 @@ final class Filter {
         @param matcher One of:
                        - a class or an interface (generics-erased),
                        - an enum (generics-erased),
-                       - a primitive type.
+                       - `Bool`.
                        Abstracts, e.g. `haxe.Int64`, are not supported.
+                       Numeric types `Float` and `Int` may not match strictly enough for your use.
         @return A new iterator.
     **/
     public static extern inline overload function filterIs<S: Iterator<T>, T, R>(

@@ -95,17 +95,20 @@ class FilterTest extends Test {
     }
     
     public function test__Type_filter_works_with_booleans() {
-        final arr: Array<Any> = ["hello", 1, 2, false, 5.6, {}, [7]];
+        final arr: Array<Any> = ["hello", 0, 1, 2, false, 5.6, true, true, {}, [7]];
         final iter = arr.iterator().filterIs(Bool);
         Assert.equals(false, iter.next());
+        Assert.equals(true, iter.next());
+        Assert.equals(true, iter.next());
         Assert.isFalse(iter.hasNext());
     }
     
     public function test__Type_filter_works_with_strings() {
-        final arr: Array<Any> = ["hello", 1, 2, false, 5.6, {}, [7]];
+        final arr: Array<Any> = ["hello", 1, 2, false, "world", 5.6, {}, [7]];
         final iter = arr.iterator().filterIs(String);
         Assert.isTrue(iter.hasNext());
         Assert.equals("hello", iter.next());
+        Assert.equals("world", iter.next());
         Assert.isFalse(iter.hasNext());
     }
     
