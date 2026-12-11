@@ -10,3 +10,6 @@ create-missing = true
 [output.html]
 default-theme = "rust"
 preferred-dark-theme = "ayu"
+no-section-label = true
+git-repository-url = "https://github.com/Frixuu/LazyLambda"
+edit-url-template = "https://github.com/Frixuu/LazyLambda/edit/trunk/docs/{path}"
