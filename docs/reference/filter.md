@@ -40,7 +40,14 @@ This can be one of:
 
 - a class or an interface (generics-erased),
 - an enum (generics-erased),
-- Bool.
+- `Bool`.
+
+> [!IMPORTANT]
+> Previous version of this documentation claimed `matcher` can also be `Int` or `Float`.  
+> The function will still accept them, but you may find that
+> the Haxe runtime can sometimes convert floats to integers before boxing them.
+>
+> This happens even on static targets. This WILL break your assumptions. Beware.
 
 Example:
 
