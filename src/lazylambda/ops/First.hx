@@ -25,6 +25,7 @@ final class First {
         @param predicate The condition to match.
         @return The first matching item of source, or `None` if there was none.
     **/
+    @:generic
     public static extern inline overload function first<S: Iterator<T>, T>(
         src: S,
         predicate: (item: T) -> Bool
@@ -62,6 +63,7 @@ final class First {
         @param predicate The condition to match.
         @return The first matching item of source, or `null` if there was none.
     **/
+    @:generic
     public static extern inline overload function firstOrNull<S: Iterator<T>, T>(
         src: S,
         predicate: (item: T) -> Bool
@@ -101,6 +103,7 @@ final class First {
         @return The first matching item of source.
         @throws NoItemsException The source iterator had no matching items.
     **/
+    @:generic
     public static extern inline overload function firstOrThrow<S: Iterator<T>, T>(
         src: S,
         predicate: (item: T) -> Bool
