@@ -1,6 +1,21 @@
+<!-- markdownlint-disable no-inline-html -->
 # Introduction
 
-LazyLambda is a functional iterator library for Haxe 4.2.0 or later.
+<img class="right" src="https://raw.githubusercontent.com/Frixuu/LazyLambda/trunk/media/logo.webp" alt="Logo" width="200" height="200" style="padding: 1.5em;">
+
+LazyLambda is a functional iterator library for Haxe.
+
+Inspired by Java's [Stream API](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/stream/Stream.html)
+and Rust's [Iterator trait](https://doc.rust-lang.org/std/iter/trait.Iterator.html),
+LazyLambda lets you do traversal, filter, and projection operations on sequences of elements.
+
+Requires Haxe version 4.2.0 or later.
+Tested with versions from 4.2.0 to 4.3.7,
+with best effort support for Haxe 5 nightlies.
+
+Haxelib: <https://lib.haxe.org/p/lazylambda>  
+GitHub: <https://github.com/Frixuu/LazyLambda>  
+Tangled (mirror): <https://tangled.org/frixuu.fyi/lazy-lambda>
 
 ## Installing the library
 
