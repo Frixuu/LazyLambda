@@ -6,6 +6,7 @@ typedef Count = lazylambda.ops.Count;
 typedef Distinct = lazylambda.ops.Distinct;
 typedef Filter = lazylambda.ops.Filter;
 typedef First = lazylambda.ops.First;
+typedef FlatMap = lazylambda.ops.FlatMap;
 typedef Fold = lazylambda.ops.Fold;
 typedef ForEach = lazylambda.ops.ForEach;
 typedef Join = lazylambda.ops.Join;

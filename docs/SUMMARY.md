@@ -11,6 +11,7 @@
 - [ops.Distinct](./reference/distinct.md)
 - [ops.Filter](./reference/filter.md)
 - [ops.First](./reference/first.md)
+- [ops.FlatMap](./reference/flatmap.md)
 - [ops.Fold](./reference/fold.md)
 - [ops.ForEach](./reference/foreach.md)
 - [ops.Join](./reference/join.md)

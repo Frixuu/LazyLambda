@@ -214,7 +214,7 @@
           "TYPEDEF_DEF"
         ],
         "modifier": "PUBLIC",
-        "excludeNames": ["hasNext", "new", "next", "toString"]
+        "excludeNames": ["hasNext", "iterator", "new", "next", "toString"]
       }
     },
     {

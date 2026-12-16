@@ -18,6 +18,7 @@ final class TestSuiteMain {
         runner.addCase(new CountTest());
         runner.addCase(new DistinctTest());
         runner.addCase(new FilterTest());
+        runner.addCase(new FlatMapTest());
         runner.addCase(new FoldTest());
         runner.addCase(new FirstTest());
         runner.addCase(new ForEachTest());
