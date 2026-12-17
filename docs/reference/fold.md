@@ -34,3 +34,15 @@ final str = array
         
 trace(str); // "hello world!"
 ```
+
+## sum()
+
+```haxe
+inline function sum<S: Iterator<Int>>(src: S): Int
+```
+
+## sumFloat()
+
+```haxe
+inline function sumFloat<S: Iterator<Float>>(src: S): Float
+```
