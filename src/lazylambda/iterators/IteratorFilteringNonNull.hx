@@ -34,12 +34,12 @@ final class IteratorFilteringNonNull<S: Iterator<Null<T>>, T> implements IIterat
     
     public function next(): T {
         this.ensureNextItem();
-        return switch (this.nextItem) {
+        return switch this.nextItem {
             case null:
                 throw new NoItemsException();
             case item:
                 this.nextItem = null;
-                item;
+                (item: T);
         };
     }
 }

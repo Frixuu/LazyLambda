@@ -39,12 +39,12 @@ final class IteratorFilteringIs<S: Iterator<T>, T, R> implements IIterator<R> {
     
     public function next(): R {
         this.ensureNextItem();
-        return switch (this.nextItem) {
+        return switch this.nextItem {
             case null:
                 throw new NoItemsException();
             case item:
                 this.nextItem = null;
-                item;
+                (item: R);
         };
     }
 }

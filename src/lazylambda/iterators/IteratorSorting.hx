@@ -13,7 +13,7 @@ final class IteratorSorting<S: Iterator<T>, T> implements IIterator<T> {
     private final comparator: (T, T) -> Int;
     private var sortedIterator: Null<ArrayIterator<T>>;
     
-    public function new(src: S, comparator: (T, T) -> Int) {
+    public inline function new(src: S, comparator: (T, T) -> Int) {
         this.src = src;
         this.comparator = comparator;
         this.sortedIterator = null;
@@ -27,15 +27,16 @@ final class IteratorSorting<S: Iterator<T>, T> implements IIterator<T> {
         }
     }
     
-    public function hasNext(): Bool {
+    public inline function hasNext(): Bool {
         this.ensureNextItem();
-        return this.sortedIterator.hasNext();
+        return @:nullSafety(Off) (this.sortedIterator: ArrayIterator<T>).hasNext();
     }
     
-    public function next(): T {
+    public inline function next(): T {
         this.ensureNextItem();
-        return if (this.sortedIterator.hasNext()) {
-            this.sortedIterator.next();
+        final iter = @:nullSafety(Off) (this.sortedIterator: ArrayIterator<T>);
+        return if (iter.hasNext()) {
+            iter.next();
         } else {
             throw new NoItemsException();
         };

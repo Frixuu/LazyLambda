@@ -41,7 +41,7 @@ final class IteratorMappingNonNull<S: Iterator<T>, T, R> implements IIterator<R>
                 throw new NoItemsException();
             case item:
                 this.nextItem = null;
-                item;
+                (item: R);
         };
     }
 }

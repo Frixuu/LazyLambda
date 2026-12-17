@@ -21,18 +21,18 @@ final class Join {
     
         final buffer = new StringBuf();
         if (prefix != "") {
-            buffer.add(prefix);
+            @:nullSafety(Off) buffer.add(prefix);
         }
         
         while (src.hasNext()) {
-            buffer.add(src.next());
+            @:nullSafety(Off) buffer.add(src.next());
             if (src.hasNext()) {
-                buffer.add(separator);
+                @:nullSafety(Off) buffer.add(separator);
             }
         }
         
         if (suffix != "") {
-            buffer.add(suffix);
+            @:nullSafety(Off) buffer.add(suffix);
         }
         
         return buffer.toString();

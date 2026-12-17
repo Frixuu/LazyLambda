@@ -6,6 +6,7 @@ package lazylambda.ds;
     with only a minimal subset of its methods implemented.
 **/
 #if target.static @:generic #end
+@:nullSafety(Off)
 final class RbTreeSet<T> {
 
     private final comparator: (T, T) -> Int;

@@ -31,15 +31,16 @@ final class IteratorSortingBy<S: Iterator<T>, T, K> implements IIterator<T> {
         }
     }
     
-    public function hasNext(): Bool {
+    public inline function hasNext(): Bool {
         this.ensureNextItem();
-        return this.sortedIterator.hasNext();
+        return @:nullSafety(Off) (this.sortedIterator: ArrayIterator<Pair<T, K>>).hasNext();
     }
     
-    public function next(): T {
+    public inline function next(): T {
         this.ensureNextItem();
-        return if (this.sortedIterator.hasNext()) {
-            this.sortedIterator.next().left;
+        final iter = @:nullSafety(Off) (this.sortedIterator: ArrayIterator<Pair<T, K>>);
+        return if (iter.hasNext()) {
+            iter.next().left;
         } else {
             throw new NoItemsException();
         };

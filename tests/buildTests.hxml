@@ -9,32 +9,46 @@
 --define no-deprecation-warnings
 
 --macro addMetadata("@:build(InstrumentationPatcher.patch())", "instrument.Instrumentation")
---macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])
 --main TestSuiteMain
 
 --each
 
+--macro nullSafety("lazylambda", StrictThreaded)
+--library hxcpp
+--define no-compilation
+--define analyzer-optimize
+--define analyzer-user-var-fusion
+--no-output
+--cpp out/cpp-dry/
+
+--next
+--macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])
 --library hashlink
 --define hl-ver=1.14.0
 --hl out/hashlink/suite.hl
 
 --next
+--macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])
 --library hxnodejs
 --define js-es=6
 --js out/nodejs/suite.js
 
 --next
+--macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])
 --library hxcpp
 --define no-compilation
 --cpp out/cpp/
 
 --next
+--macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])
 --library hxjava
 --jvm out/java/suite.jar
 
 --next
+--macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])
 --define lua-ver=5.1
 --lua out/lua/suite.lua
 
 --next
+--macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])
 --python out/python/suite.py
