@@ -43,6 +43,27 @@ class FlatMapTest extends Test {
         Assert.isFalse(iter.hasNext());
     }
     
+    public function test__flatten_operator_works() {
+    
+        final src = [[], [1, 2, 3], [4], [], [], [], [5, 6], []];
+        final iter = src.iterator().flatten();
+        
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(1, iter.next());
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(2, iter.next());
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(3, iter.next());
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(4, iter.next());
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(5, iter.next());
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(6, iter.next());
+        Assert.isFalse(iter.hasNext());
+        Assert.exception(() -> iter.next(), NoItemsException);
+    }
+    
     public function test__FlatMap_operator_works_with_all_subcollections_empty() {
     
         final src: Array<Array<Float>> = [[], []];

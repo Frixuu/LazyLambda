@@ -31,3 +31,11 @@ final array = src
 
 trace(array); // ["foo", "bar", "baz"]
 ```
+
+## flatten()
+
+```haxe
+inline function flatten<S: Iterator<T>, T: Iterable2<U, R>, U: Iterator<R>, R>(
+    src: S
+): IIterator<R>
+```
