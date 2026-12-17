@@ -36,4 +36,12 @@ class ForEachTest extends Test {
         
         Assert.same(expected, values);
     }
+    
+    public function test__peek_works() {
+        final temp: Array<Int> = [];
+        final src = (0...5);
+        final array = src.peek(i -> temp.push(i * 2)).toArray();
+        Assert.same([0, 1, 2, 3, 4], array);
+        Assert.same([0, 2, 4, 6, 8], temp);
+    }
 }

@@ -17,3 +17,12 @@ inline function forEachIndexed<S: Iterator<T>, T>(
     action: (index: Int, item: T) -> Void
 ): Void 
 ```
+
+## peek()
+
+```haxe
+inline function peek<S: Iterator<T>, T>(
+    src: S,
+    action: (item: T) -> Void
+): IIterator<T>
+```
