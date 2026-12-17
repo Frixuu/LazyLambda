@@ -75,4 +75,28 @@ final class Reduce {
             throw new NoItemsException();
         };
     }
+    
+    /**
+        Returns the smallest element of the iterator, or null if the iterator was empty.
+        @param src The source iterator.
+        @return The smallest value.
+    **/
+    @:generic
+    public static extern inline overload function minOrNull<S: Iterator<T>, T: Float>(
+        src: S
+    ): Null<T> {
+    
+        return if (src.hasNext()) {
+            var min: T = src.next();
+            while (src.hasNext()) {
+                final next: T = src.next();
+                if (min > next) {
+                    min = next;
+                }
+            }
+            min;
+        } else {
+            null;
+        };
+    }
 }

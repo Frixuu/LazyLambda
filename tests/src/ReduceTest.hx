@@ -23,4 +23,24 @@ class ReduceTest extends Test {
         Assert.equals(null, src.iterator().reduceOrNull((a, s) -> a + s));
         Assert.raises(() -> src.iterator().reduceOrThrow((a, s) -> a + s), Exception);
     }
+    
+    public function test__minOrNull_works_with_integers() {
+        final src: Array<Int> = [8, 5, 99, -1, 0, 67];
+        Assert.equals(-1, src.iterator().minOrNull());
+    }
+    
+    public function test__minOrNull_works_with_no_integers() {
+        final src: Array<Int> = [];
+        Assert.equals(null, src.iterator().minOrNull());
+    }
+    
+    public function test__minOrNull_works_with_floats() {
+        final src: Array<Float> = [8.1, 5.0, 99.8, -1.2, 0.1, 6.7];
+        Assert.floatEquals(-1.2, src.iterator().minOrNull());
+    }
+    
+    public function test__minOrNull_works_with_no_floats() {
+        final src: Array<Float> = [];
+        Assert.equals(null, src.iterator().minOrNull());
+    }
 }
