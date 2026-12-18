@@ -1,12 +1,20 @@
 {
   "name": "lazylambda",
   "url": "https://lambda.frixuu.fyi/",
-  "description": "Lambda.* API, but for Iterator<T>",
+  "description": "Functional iterators for Haxe 4.2+.",
   "license": "MIT",
   "version": "0.2.0",
   "classPath": "src/",
-  "releasenote": "Initial release.",
+  "releasenote": "New additions: flatten(), flatMap(), peek().",
   "contributors": ["frixuu"],
   "dependencies": {},
-  "tags": ["array", "collection", "ds", "iterator", "iterators", "lambda", "utility"]
+  "tags": [
+    "array",
+    "collection",
+    "ds",
+    "iterator",
+    "iterators",
+    "lambda",
+    "utility"
+  ]
 }
