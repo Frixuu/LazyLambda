@@ -1,6 +1,8 @@
 docs-out/
 dump/
+reports/
 .idea/
+.hxmutate/
 .vscode/
 .zed/
 *.zip
