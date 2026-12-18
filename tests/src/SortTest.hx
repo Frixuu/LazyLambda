@@ -66,7 +66,7 @@ class SortTest extends Test {
     
     public function test__Sorting_works_with_strings_with_custom_comparator() {
     
-        final array = ["foo", "bar", "baz"];
+        final array = ["baz", "foo", "bar", "baz"];
         final iter = array.iterator().sortedWith((a, b) -> if (a == b) {
             0;
         } else if (a > b) {
@@ -80,9 +80,11 @@ class SortTest extends Test {
         Assert.isTrue(iter.hasNext());
         Assert.equals("baz", iter.next());
         Assert.isTrue(iter.hasNext());
+        Assert.equals("baz", iter.next());
+        Assert.isTrue(iter.hasNext());
         Assert.equals("bar", iter.next());
         Assert.isFalse(iter.hasNext());
-        Assert.raises(() -> iter.next(), Exception);
+        Assert.exception(() -> iter.next(), Exception);
     }
     
     public function test__Sorting_works_with_comparable_objects() {

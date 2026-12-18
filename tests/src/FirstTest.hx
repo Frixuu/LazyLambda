@@ -10,15 +10,24 @@ using lazylambda.Prelude;
 
 class FirstTest extends Test {
 
-    public function test__First_works() {
+    public function test__first_works_without_a_predicate() {
         final src = (0...4);
         Assert.same(Some(0), src.first());
         Assert.isTrue(src.hasNext());
         Assert.equals(1, src.next());
-        Assert.same(Some(3), src.first(i -> i > 2));
+        Assert.same(Some(2), src.first());
+        Assert.same(Some(3), src.first());
         Assert.isFalse(src.hasNext());
         Assert.equals(None, src.first());
-        Assert.equals(None, src.first(i -> i > 2));
+    }
+    
+    @:noMutate("BooleanLiteral")
+    public function test__first_works_with_a_predicate() {
+        final src = (0...4);
+        Assert.same(Some(2), src.first(i -> i >= 2));
+        Assert.same(Some(3), src.first(i -> true));
+        Assert.isFalse(src.hasNext());
+        Assert.equals(None, src.first(i -> true));
     }
     
     public function test__First_nullable_works() {

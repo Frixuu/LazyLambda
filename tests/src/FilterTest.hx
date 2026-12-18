@@ -22,9 +22,10 @@ class FilterTest extends Test {
         Assert.isFalse(iter.hasNext());
     }
     
+    @:noMutate("BooleanLiteral")
     public function test__Loop_does_not_iterate_when_iterator_source_is_empty() {
         final arr: Array<Int> = [];
-        final iter = arr.iterator().filter(i -> i > 0);
+        final iter = arr.iterator().filter(i -> true);
         for (_item in iter) {
             Assert.fail("Should not iterate");
         }
@@ -32,7 +33,7 @@ class FilterTest extends Test {
     }
     
     public function test__Loop_does_not_iterate_when_no_items_match_the_predicate() {
-        final iter = (1...10).filter(i -> i > 10);
+        final iter = (1...10).filter(i -> i > 9);
         for (_item in iter) {
             Assert.fail("Should not iterate");
         }
@@ -47,7 +48,7 @@ class FilterTest extends Test {
     
     public function test__Iterator_works_with_a_single_item_source() {
         final arr: Array<Int> = [1];
-        final iter = arr.iterator().filter(i -> i < 10);
+        final iter = arr.iterator().filter(i -> i <= 1);
         for (item in iter) {
             Assert.equals(1, item);
         }
@@ -86,6 +87,7 @@ class FilterTest extends Test {
         Assert.raises(() -> iter.next(), Exception);
     }
     
+    @:noMutate("BooleanLiteral")
     public function test__Type_filter_works_with_integers() {
         final arr: Array<Any> = ["hello", 1, 2, false, 5.6, {}, [7]];
         final iter = arr.iterator().filterIs(Int);
@@ -103,6 +105,7 @@ class FilterTest extends Test {
         Assert.isFalse(iter.hasNext());
     }
     
+    @:noMutate("BooleanLiteral")
     public function test__Type_filter_works_with_strings() {
         final arr: Array<Any> = ["hello", 1, 2, false, "world", 5.6, {}, [7]];
         final iter = arr.iterator().filterIs(String);
@@ -112,6 +115,7 @@ class FilterTest extends Test {
         Assert.isFalse(iter.hasNext());
     }
     
+    @:noMutate("BooleanLiteral")
     public function test__Type_filter_works_with_arrays() {
         final arr: Array<Any> = ["hello", 1, 2, false, 5.6, {}, [7]];
         final iter: Iterator<Array<Null<Dynamic>>> = arr.iterator().filterIs(Array);
