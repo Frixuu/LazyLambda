@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 package;
 
-import instrument.coverage.Coverage;
 import utest.Runner;
 import utest.ui.Report;
 
@@ -10,9 +9,11 @@ final class TestSuiteMain {
     private static function main() {
     
         final runner = new Runner();
+        #if instrument
         runner.onComplete.add(_ -> {
-            Coverage.endCoverage();
+            instrument.coverage.Coverage.endCoverage();
         });
+        #end
         
         runner.addCase(new CollectTest());
         runner.addCase(new CountTest());

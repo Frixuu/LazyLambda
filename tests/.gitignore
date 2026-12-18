@@ -1,5 +1,7 @@
 node_modules/
 out/
+reports/
+.hxmutate/
 lcov.info
 package.json
 package-lock.json
