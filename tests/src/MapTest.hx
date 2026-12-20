@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package;
 
+import lazylambda.NoItemsException;
 import utest.Assert;
 import utest.Test;
 
@@ -32,9 +33,11 @@ class MapTest extends Test {
         final iter = (1...10).mapNonNull(i -> (i % 2 == 0) ? (i + 1.5) : null);
         Assert.equals(3.5, iter.next());
         Assert.equals(5.5, iter.next());
+        Assert.isTrue(iter.hasNext());
         Assert.equals(7.5, iter.next());
         Assert.equals(9.5, iter.next());
         Assert.isFalse(iter.hasNext());
+        Assert.exception(() -> iter.next(), NoItemsException);
     }
     
     public function test__Values_can_be_extracted() {

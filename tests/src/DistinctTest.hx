@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 package;
 
+import lazylambda.NoItemsException;
 import utest.Assert;
 import utest.Test;
 
@@ -42,14 +43,83 @@ class DistinctTest extends Test {
         Assert.isFalse(iter.hasNext());
     }
     
-    public function test__Distinct_works_with_comparables() {
+    public function test__Distinct_works_with_comparables_when_all_are_distinct() {
     
-        final array = [new Foo(1), new Foo(2), new Foo(1), new Foo(3), new Foo(2)];
+        final array = [
+            new Foo(1),
+            new Foo(2),
+            new Foo(3),
+            new Foo(4),
+            new Foo(5),
+            new Foo(6),
+            new Foo(7),
+            new Foo(8)
+        ];
+        
         final iter = array.iterator().distinct();
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(1, iter.next().bar);
+        Assert.equals(2, iter.next().bar);
+        Assert.equals(3, iter.next().bar);
+        Assert.equals(4, iter.next().bar);
+        Assert.equals(5, iter.next().bar);
+        Assert.equals(6, iter.next().bar);
+        Assert.equals(7, iter.next().bar);
+        Assert.equals(8, iter.next().bar);
+        Assert.isFalse(iter.hasNext());
+        Assert.exception(() -> iter.next(), NoItemsException);
+    }
+    
+    public function test__Distinct_works_with_comparables_when_some_are_equal() {
+    
+        final array = [
+            new Foo(1),
+            new Foo(2),
+            new Foo(1),
+            new Foo(3),
+            new Foo(2),
+            new Foo(1),
+            new Foo(1)
+        ];
+        
+        final iter = array.iterator().distinct();
+        Assert.isTrue(iter.hasNext());
         Assert.equals(1, iter.next().bar);
         Assert.equals(2, iter.next().bar);
         Assert.equals(3, iter.next().bar);
         Assert.isFalse(iter.hasNext());
+        Assert.exception(() -> iter.next(), NoItemsException);
+    }
+    
+    public function test__Distinct_works_with_comparables_preserving_order() {
+    
+        final array = [
+            new Foo(3),
+            new Foo(7),
+            new Foo(3),
+            new Foo(8),
+            new Foo(2),
+            new Foo(7),
+            new Foo(1),
+            new Foo(5),
+            new Foo(4),
+            new Foo(8),
+            new Foo(6),
+            new Foo(2),
+        ];
+        
+        final iter = array.iterator().distinct();
+        Assert.isTrue(iter.hasNext());
+        Assert.equals(3, iter.next().bar);
+        Assert.equals(7, iter.next().bar);
+        Assert.equals(8, iter.next().bar);
+        Assert.equals(2, iter.next().bar);
+        Assert.equals(1, iter.next().bar);
+        Assert.equals(5, iter.next().bar);
+        Assert.equals(4, iter.next().bar);
+        Assert.equals(6, iter.next().bar);
+        Assert.isFalse(iter.hasNext());
+        Assert.exception(() -> iter.next(), NoItemsException);
     }
     
     public function test__Distinct_by_identity_works() {

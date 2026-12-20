@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 package;
 
-import haxe.Exception;
+import lazylambda.NoItemsException;
 import utest.Assert;
 import utest.Test;
 
@@ -51,7 +51,7 @@ class SortTest extends Test {
         final array: Array<Int> = [];
         final iter = array.iterator().sorted();
         Assert.isFalse(iter.hasNext());
-        Assert.raises(() -> iter.next(), Exception);
+        Assert.raises(() -> iter.next(), NoItemsException);
     }
     
     public function test__Sorting_works_with_strings() {
@@ -84,7 +84,7 @@ class SortTest extends Test {
         Assert.isTrue(iter.hasNext());
         Assert.equals("bar", iter.next());
         Assert.isFalse(iter.hasNext());
-        Assert.exception(() -> iter.next(), Exception);
+        Assert.exception(() -> iter.next(), NoItemsException);
     }
     
     public function test__Sorting_works_with_comparable_objects() {
@@ -117,10 +117,12 @@ class SortTest extends Test {
         final iter = array.iterator().sortedBy(a -> a.value);
         Assert.equals(-4, iter.next().value);
         Assert.equals(-3, iter.next().value);
+        Assert.isTrue(iter.hasNext());
         Assert.equals(10, iter.next().value);
         Assert.equals(123, iter.next().value);
         Assert.equals(999, iter.next().value);
         Assert.isFalse(iter.hasNext());
+        Assert.exception(() -> iter.next(), NoItemsException);
     }
 }
 
