@@ -297,6 +297,42 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  php:
+    name: PHP ${{ matrix.php-version }} (built with ${{ matrix.haxe-version }}, Linux)
+    runs-on: ubuntu-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version:
+          - "7.4"
+          - "8.3"
+          - "8.6"
+        haxe-version:
+          - "4.3.7"
+    needs:
+      - build
+    steps:
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "${{ matrix.php-version }}"
+      - name: Download test suites
+        uses: actions/download-artifact@v8
+        with:
+          name: suites-${{ matrix.haxe-version }}
+      - name: Run test suite
+        run: php php/suite/index.php
+      - name: Name coverage stats
+        run: mv lcov.info lcov-php-${{ matrix.php-version }}-${{ matrix.haxe-version }}.info
+        shell: bash
+      - name: Save coverage stats as an artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-php-${{ matrix.php-version }}-${{ matrix.haxe-version }}
+          path: lcov*.info
+          if-no-files-found: error
+          retention-days: 1
+
   python:
     name: Python ${{ matrix.python-version }} (built with ${{ matrix.haxe-version }}, Linux)
     runs-on: ubuntu-slim
@@ -343,6 +379,7 @@ jobs:
       - lua
       - neko
       - nodejs
+      - php
       - python
     steps:
       - name: "Checkout (for additional metadata)"
