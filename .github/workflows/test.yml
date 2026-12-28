@@ -263,6 +263,40 @@ jobs:
           if-no-files-found: "error"
           retention-days: 1
 
+  neko:
+    name: Neko 2.4.1 (built with ${{ matrix.haxe-version }}, Linux)
+    runs-on: ubuntu-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        haxe-version:
+          - "4.2.0"
+          - "4.3.7"
+    needs:
+      - build
+    steps:
+      - name: Install Neko
+        uses: krdlab/setup-haxe@v2.2.0
+      - name: Download test suites
+        uses: actions/download-artifact@v8
+        with:
+          name: suites-${{ matrix.haxe-version }}
+      - name: Get Neko version
+        run: neko || true
+        shell: bash
+      - name: Run test suite
+        run: neko neko/suite.n
+      - name: Name coverage stats
+        run: mv lcov.info lcov-neko-${{ matrix.haxe-version }}.info
+        shell: bash
+      - name: Save coverage stats as an artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-neko-${{ matrix.haxe-version }}
+          path: lcov*.info
+          if-no-files-found: error
+          retention-days: 1
+
   python:
     name: Python ${{ matrix.python-version }} (built with ${{ matrix.haxe-version }}, Linux)
     runs-on: ubuntu-slim
@@ -300,13 +334,14 @@ jobs:
           retention-days: 1
 
   coverage:
-    name: "Process code coverage results"
-    runs-on: "ubuntu-slim"
+    name: Process code coverage results
+    runs-on: ubuntu-slim
     needs:
-      - hashlink
       - cpp
+      - hashlink
       - java
       - lua
+      - neko
       - nodejs
       - python
     steps:

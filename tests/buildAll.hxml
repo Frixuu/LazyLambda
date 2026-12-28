@@ -14,6 +14,9 @@ buildJvm.hxml
 buildLua51.hxml
 
 --next
+buildNeko.hxml
+
+--next
 buildNodejs.hxml
 
 --next
