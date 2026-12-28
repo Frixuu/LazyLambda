@@ -28,16 +28,17 @@ jobs:
           lfs: false
       - name: Install Haxe dependencies
         shell: bash
-        run: haxelib install tests/buildTests.hxml --always --quiet
-      - name: Apply additional config (Haxe 5 only)
+        run: haxelib install buildAll.hxml --always --quiet
+        working-directory: tests
+      - name: Apply additional utest config (Haxe 5 only)
         if: "${{ matrix.haxe-version == 'latest' }}"
         working-directory: tests
         shell: bash
-        run: sed --in-place '1i--define haxe5' buildTests.hxml
-      - name: "Build tests"
-        working-directory: "tests"
-        shell: "bash"
-        run: "haxe buildTests.hxml"
+        run: sed --in-place '1i--define haxe5' buildAll.hxml
+      - name: Build tests
+        working-directory: tests
+        shell: bash
+        run: haxe buildAll.hxml
         env:
           OCAMLRUNPARAM: "b"
       - name: "Upload built suites"

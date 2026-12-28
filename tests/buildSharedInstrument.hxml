@@ -1,0 +1,7 @@
+buildShared.hxml
+--library instrument:1.4.0
+--define coverage-console-summary-reporter
+--define coverage-lcov-reporter=lcov.info
+--define instrument-quiet
+--macro addMetadata("@:build(InstrumentationPatcher.patch())", "instrument.Instrumentation")
+--macro instrument.Instrumentation.coverage(["lazylambda"], ["../src"], [])

@@ -1,0 +1,4 @@
+buildSharedInstrument.hxml
+--library hxnodejs
+--define js-es=6
+--js out/nodejs/suite.js

@@ -1,0 +1,8 @@
+buildShared.hxml
+--macro nullSafety("lazylambda", StrictThreaded)
+--library hxcpp
+--define no-compilation
+--define analyzer-optimize
+--define analyzer-user-var-fusion
+--no-output
+--cpp out/cpp-dry/

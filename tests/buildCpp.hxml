@@ -1,0 +1,4 @@
+buildSharedInstrument.hxml
+--library hxcpp
+--define no-compilation
+--cpp out/cpp/

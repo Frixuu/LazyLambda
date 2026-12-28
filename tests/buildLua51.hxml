@@ -1,0 +1,3 @@
+buildSharedInstrument.hxml
+--define lua-ver=5.1
+--lua out/lua/suite.lua

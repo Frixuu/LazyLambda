@@ -1,0 +1,4 @@
+buildSharedInstrument.hxml
+--library hashlink
+--define hl-ver=1.14.0
+--hl out/hashlink/suite.hl

@@ -1,0 +1,3 @@
+buildSharedInstrument.hxml
+--library hxjava
+--jvm out/java/suite.jar
