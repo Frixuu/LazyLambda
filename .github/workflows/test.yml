@@ -36,16 +36,28 @@ jobs:
         shell: bash
         run: sed --in-place '1i--define haxe5' buildAll.hxml
       - name: Build tests
-        working-directory: tests
-        shell: bash
         run: haxe buildAll.hxml
+        working-directory: tests
         env:
           OCAMLRUNPARAM: "b"
-      - name: "Upload built suites"
-        uses: "actions/upload-artifact@v7"
+      - name: Run eval tests
+        run: haxe runInterp.hxml
+        working-directory: tests
+      - name: Upload built suites
+        uses: actions/upload-artifact@v7
         with:
           name: "suites-${{ matrix.haxe-version }}"
-          path: "tests/out/"
+          path: tests/out/
+          retention-days: 1
+      - name: Name coverage stats
+        run: mv tests/lcov.info tests/lcov-eval-${{ matrix.haxe-version }}.info
+        shell: bash
+      - name: Save coverage stats as an artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-eval-${{ matrix.haxe-version }}
+          path: tests/lcov*.info
+          if-no-files-found: error
           retention-days: 1
 
   hashlink:
